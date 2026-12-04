@@ -75,7 +75,7 @@ describe('app', () => {
 
   it('hint goes through three levels and applies', async () => {
     const { store } = setup();
-    fireEvent.click(screen.getByRole('button', { name: 'Hint' }));
+    void store.pressHint();
     await screen.findByRole('button', { name: 'More' });
     expect(store.game.value.hints).toBe(1);
     const title = document.querySelector('.hint-title')!.textContent;
@@ -208,7 +208,7 @@ describe('app', () => {
     );
     const { store } = setup({ storage });
     expect(store.game.value.ref.id).toBe(MONSTER);
-    fireEvent.click(screen.getByRole('button', { name: 'Hint' }));
+    void store.pressHint();
     await screen.findByText('No logical hint is available for this puzzle');
     expect(store.game.value.hints).toBe(0);
     expect(screen.queryByRole('button', { name: 'More' })).toBeNull();

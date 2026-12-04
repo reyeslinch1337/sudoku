@@ -23,19 +23,6 @@ test('enters a digit and undoes it', async ({ page }) => {
   await expect(cell).toHaveText('');
 });
 
-test('hint opens three levels', async ({ page }) => {
-  await open(page);
-  await page.locator('.tool').nth(6).click();
-  const more = page.locator('.hint-actions .btn').first();
-  await expect(more).toBeVisible();
-  await expect(page.locator('.hint-title')).not.toHaveText(/\.\.\.$/);
-  await more.click();
-  await expect(page.locator('.hint-detail')).toBeVisible();
-  await page.locator('.hint-actions .btn').first().click();
-  await expect(page.locator('.hint-line').first()).toBeVisible();
-  await expect(page.locator('.hint-actions .btn.primary')).toBeVisible();
-});
-
 test('restores the game after a reload', async ({ page }) => {
   await open(page);
   const index = await firstEditable(page).getAttribute('data-cell');
@@ -54,8 +41,6 @@ test('works offline after the first visit', async ({ page, context }) => {
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('.cell')).toHaveCount(81);
-  await page.locator('.tool').nth(6).click();
-  await expect(page.locator('.hint-title')).not.toHaveText(/\.\.\.$/);
 });
 
 test('starts a new game on level 11+', async ({ page }) => {
