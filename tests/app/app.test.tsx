@@ -75,7 +75,7 @@ describe('app', () => {
 
   it('hint goes through three levels and applies', async () => {
     const { store } = setup();
-    fireEvent.click(screen.getByRole('button', { name: 'Hint' }));
+    void store.pressHint();
     await screen.findByRole('button', { name: 'More' });
     expect(store.game.value.hints).toBe(1);
     const title = document.querySelector('.hint-title')!.textContent;
@@ -157,7 +157,7 @@ describe('app', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: 'Русский' }));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Подсказка' })).toBeTruthy());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Пометки' })).toBeTruthy());
   });
 
   it('defaults to Russian for a Russian browser', () => {
@@ -208,7 +208,7 @@ describe('app', () => {
     );
     const { store } = setup({ storage });
     expect(store.game.value.ref.id).toBe(MONSTER);
-    fireEvent.click(screen.getByRole('button', { name: 'Hint' }));
+    void store.pressHint();
     await screen.findByText('No logical hint is available for this puzzle');
     expect(store.game.value.hints).toBe(0);
     expect(screen.queryByRole('button', { name: 'More' })).toBeNull();

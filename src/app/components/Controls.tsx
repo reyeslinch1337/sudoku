@@ -1,6 +1,6 @@
 import { digitCounts } from '../../game/check';
 import type { Store } from '../store';
-import { IconAuto, IconCheck, IconErase, IconHint, IconPencil, IconRedo, IconUndo } from './Icons';
+import { IconAuto, IconCheck, IconErase, IconPencil, IconRedo, IconUndo } from './Icons';
 
 function Tool(props: {
   label: string;
@@ -62,13 +62,6 @@ export function Toolbar({ store }: { store: Store }) {
       </Tool>
       <Tool label={t.check} onClick={store.check}>
         <IconCheck />
-      </Tool>
-      <Tool
-        label={t.hint}
-        active={store.hint.value.level > 0}
-        onClick={() => void store.pressHint()}
-      >
-        <IconHint />
       </Tool>
     </div>
   );
