@@ -157,7 +157,7 @@ describe('app', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: 'Русский' }));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Подсказка' })).toBeTruthy());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Пометки' })).toBeTruthy());
   });
 
   it('defaults to Russian for a Russian browser', () => {
